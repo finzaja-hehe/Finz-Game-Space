@@ -251,15 +251,36 @@ class DockPanel(
     private fun tile(t: T): TileButton {
         val v = TileButton(ctx, t.i, t.l, t.g)
         v.setOnClickListener {
-            if (t.k == "sensi") {
-                onAction("close")
-                val w = ctx.getSystemService(Context.WINDOW_SERVICE) as WindowManager
-                SensiPanel(ctx, w, kit).show()
-            } else {
-                onAction(t.k)
+            val w = ctx.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+            when (t.k) {
+                "sensi" -> {
+                    onAction("close")
+                    SensiPanel(ctx, w, kit).show()
+                }
+                "booster" -> {
+                    onAction("close")
+                    BoostPanel(ctx, w, kit).show()
+                }
+                "live" -> {
+                    onAction("close")
+                    LivePanel(ctx, w, kit).show()
+                }
+                "mark" -> LiveTools.mark(ctx)
+                "health" -> {
+                    val on = !LiveStore.on(ctx, "health")
+                    LiveStore.setOn(ctx, "health", on)
+                    LiveLayers.sync(ctx)
+                    v.active = on
+                }
+                "off" -> {
+                    LiveLayers.destroyAll()
+                    onAction("off")
+                }
+                else -> onAction(t.k)
             }
         }
         tiles[t.k] = v
+        if (t.k == "health") v.active = LiveStore.on(ctx, "health")
         return v
     }
 
@@ -314,6 +335,7 @@ class DockPanel(
         val items = listOf(
             T("dnd", "DND", 0), T("keep", "Layar On", 1), T("cross", "Crosshair", 2), T("keymap", "Keymap", 3),
             T("shot", "Foto", 4), T("rec", "Rekam", 5), T("turbo", "Turbo", 7), T("mon", "Monitor", 8),
+            T("booster", "Booster", 24), T("live", "Live Center", 25), T("mark", "Tandai", 26), T("health", "Kesehatan", 27),
             T("rot", "Rotasi", 9), T("mute", "Bisu", 10), T("save", "Hemat Layar", 11), T("rest", "Istirahat", 12),
             T("heat", "Alarm Panas", 13), T("net", "Jaringan", 14), T("disp", "Layar", 15), T("fps", "FPS", 18),
             T("stream", "Stream", 19), T("mstream", "Mode Stream", 20), T("sensi", "Sensi", 21), T("auto", "Auto Turbo", 22),
