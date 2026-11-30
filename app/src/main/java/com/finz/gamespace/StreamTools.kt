@@ -78,6 +78,9 @@ object StreamTools {
             ui.postDelayed({ try { tg.release() } catch (e: Exception) {} }, 700)
         } catch (e: Exception) {
         }
+        if (LiveStore.bool(c, "tts_on", false)) {
+            LiveTools.speak(c, "$name donasi ${rupiah(amount)}. $msg")
+        }
         ui.postDelayed({
             Glide.run(root, 0, 320) { u ->
                 root.translationY = -off * u
