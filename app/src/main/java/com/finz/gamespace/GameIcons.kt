@@ -76,6 +76,57 @@ object GameIcons {
                 path.close()
                 c.drawPath(path, p)
             }
+            24 -> {
+                p.style = Paint.Style.STROKE
+                c.drawCircle(cx, cy, h * 0.9f, p)
+                p.style = Paint.Style.FILL
+                path.reset()
+                path.moveTo(cx, cy - h * 0.55f)
+                path.lineTo(cx + h * 0.4f, cy + h * 0.05f)
+                path.lineTo(cx + h * 0.14f, cy + h * 0.05f)
+                path.lineTo(cx + h * 0.14f, cy + h * 0.5f)
+                path.lineTo(cx - h * 0.14f, cy + h * 0.5f)
+                path.lineTo(cx - h * 0.14f, cy + h * 0.05f)
+                path.lineTo(cx - h * 0.4f, cy + h * 0.05f)
+                path.close()
+                c.drawPath(path, p)
+            }
+            25 -> {
+                p.style = Paint.Style.STROKE
+                rf.set(cx - h * 0.95f, cy - h * 0.5f, cx + h * 0.35f, cy + h * 0.5f)
+                c.drawRoundRect(rf, h * 0.18f, h * 0.18f, p)
+                p.style = Paint.Style.FILL
+                c.drawCircle(cx - h * 0.3f, cy, h * 0.2f, p)
+                path.reset()
+                path.moveTo(cx + h * 0.5f, cy - h * 0.2f)
+                path.lineTo(cx + h * 0.95f, cy - h * 0.45f)
+                path.lineTo(cx + h * 0.95f, cy + h * 0.45f)
+                path.lineTo(cx + h * 0.5f, cy + h * 0.2f)
+                path.close()
+                c.drawPath(path, p)
+            }
+            26 -> {
+                p.style = Paint.Style.STROKE
+                c.drawLine(cx - h * 0.5f, cy - h * 0.9f, cx - h * 0.5f, cy + h * 0.9f, p)
+                p.style = Paint.Style.FILL
+                path.reset()
+                path.moveTo(cx - h * 0.5f, cy - h * 0.85f)
+                path.lineTo(cx + h * 0.8f, cy - h * 0.45f)
+                path.lineTo(cx - h * 0.5f, cy + h * 0.0f)
+                path.close()
+                c.drawPath(path, p)
+            }
+            27 -> {
+                p.style = Paint.Style.STROKE
+                path.reset()
+                path.moveTo(cx - h * 0.95f, cy)
+                path.lineTo(cx - h * 0.45f, cy)
+                path.lineTo(cx - h * 0.25f, cy - h * 0.7f)
+                path.lineTo(cx + h * 0.05f, cy + h * 0.7f)
+                path.lineTo(cx + h * 0.3f, cy)
+                path.lineTo(cx + h * 0.95f, cy)
+                c.drawPath(path, p)
+            }
             else -> {
                 p.style = Paint.Style.FILL
                 path.reset()
