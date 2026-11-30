@@ -167,28 +167,35 @@ class MainActivity : AppCompatActivity() {
         )
         titles.addView(t1)
         titles.addView(txt("Pilih Game", 24f, Color.WHITE, true))
-        header.addView(titles, LinearLayout.LayoutParams(0, WRAP, 1f))
+        header.addView(titles, LinearLayout.LayoutParams(WRAP, WRAP))
 
         fun pill(label: String, action: () -> Unit): View {
-            val t = txt(label, 12f, Color.WHITE, true)
+            val t = txt(label, 11f, Color.WHITE, true)
             t.gravity = Gravity.CENTER
             t.background = kit.box(0xFF140F2E.toInt(), 14, Palette.alpha(a, 200), 1)
-            t.setPadding(dp(14), dp(8), dp(14), dp(8))
+            t.setPadding(dp(11), dp(7), dp(11), dp(7))
             t.setOnClickListener { action() }
             return t
         }
-        header.addView(
-            pill("Stream") { startActivity(Intent(this, StreamActivity::class.java)) },
-            LinearLayout.LayoutParams(WRAP, WRAP).apply { rightMargin = dp(8) }
+        val pills = LinearLayout(this)
+        pills.gravity = Gravity.END or Gravity.CENTER_VERTICAL
+        val names = arrayOf("Booster", "Live", "Stream", "Sensi", "Izin")
+        val targets = arrayOf<Class<*>>(
+            BoostActivity::class.java, LiveActivity::class.java, StreamActivity::class.java,
+            SensiActivity::class.java, PermActivity::class.java
         )
-        header.addView(
-            pill("Sensi") { startActivity(Intent(this, SensiActivity::class.java)) },
-            LinearLayout.LayoutParams(WRAP, WRAP).apply { rightMargin = dp(8) }
-        )
-        header.addView(
-            pill("Izin") { startActivity(Intent(this, PermActivity::class.java)) },
-            LinearLayout.LayoutParams(WRAP, WRAP).apply { rightMargin = dp(10) }
-        )
+        for (i in names.indices) {
+            pills.addView(
+                pill(names[i]) { startActivity(Intent(this, targets[i])) },
+                LinearLayout.LayoutParams(WRAP, WRAP).apply { leftMargin = dp(6) }
+            )
+        }
+        val pillsHs = HorizontalScrollView(this)
+        pillsHs.isHorizontalScrollBarEnabled = false
+        pillsHs.isFillViewport = true
+        pillsHs.overScrollMode = View.OVER_SCROLL_NEVER
+        pillsHs.addView(pills, FrameLayout.LayoutParams(WRAP, WRAP))
+        header.addView(pillsHs, LinearLayout.LayoutParams(0, WRAP, 1f).apply { leftMargin = dp(10) })
 
         val curTheme = Palette.idx(this)
         for (i in 0..3) {
@@ -333,7 +340,9 @@ class MainActivity : AppCompatActivity() {
                 Uri.parse("package:$packageName")))
             return
         }
+        BoostEngine.onLaunch(this, g.activityInfo.packageName)
         startForegroundService(Intent(this, OverlayService::class.java))
+        LiveLayers.sync(this)
         packageManager.getLaunchIntentForPackage(g.activityInfo.packageName)
             ?.let { startActivity(it) }
     }
