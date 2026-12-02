@@ -179,10 +179,11 @@ class MainActivity : AppCompatActivity() {
         }
         val pills = LinearLayout(this)
         pills.gravity = Gravity.END or Gravity.CENTER_VERTICAL
-        val names = arrayOf("Booster", "Live", "Stream", "Sensi", "Izin")
+                val names = arrayOf("Booster", "Live", "Stream", "Sensi", "Izin", "Musik")
         val targets = arrayOf<Class<*>>(
             BoostActivity::class.java, LiveActivity::class.java, StreamActivity::class.java,
-            SensiActivity::class.java, PermActivity::class.java
+            SensiActivity::class.java, PermActivity::class.java, MusicActivity::class.java
+        )
         )
         for (i in names.indices) {
             pills.addView(
