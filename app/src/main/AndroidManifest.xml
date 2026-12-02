@@ -68,6 +68,10 @@
             android:exported="false"
             android:screenOrientation="sensorLandscape" />
         <activity
+            android:name=".MusicActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
+        <activity
             android:name=".MediaPickActivity"
             android:excludeFromRecents="true"
             android:exported="false"
