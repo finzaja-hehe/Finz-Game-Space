@@ -265,6 +265,10 @@ class DockPanel(
                     onAction("close")
                     LivePanel(ctx, w, kit).show()
                 }
+                "music" -> {
+                    onAction("close")
+                    MusicPanel(ctx, w, kit).show()
+                }
                 "mark" -> LiveTools.mark(ctx)
                 "health" -> {
                     val on = !LiveStore.on(ctx, "health")
@@ -339,7 +343,7 @@ class DockPanel(
             T("rot", "Rotasi", 9), T("mute", "Bisu", 10), T("save", "Hemat Layar", 11), T("rest", "Istirahat", 12),
             T("heat", "Alarm Panas", 13), T("net", "Jaringan", 14), T("disp", "Layar", 15), T("fps", "FPS", 18),
             T("stream", "Stream", 19), T("mstream", "Mode Stream", 20), T("sensi", "Sensi", 21), T("auto", "Auto Turbo", 22),
-            T("torch", "Senter", 23), T("side", "Sisi Dock", 16), T("app", "Aplikasi", -1, "↩"), T("off", "Matikan", 6)
+            T("torch", "Senter", 23), T("music", "Musik", -1, "♪"), T("side", "Sisi Dock", 16), T("app", "Aplikasi", -1, "↩"), T("off", "Matikan", 6)
         )
         var i = 0
         while (i < items.size) {
